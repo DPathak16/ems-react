@@ -33,17 +33,25 @@ const EmployeeDetail = () => {
     </Alert>
   );
 
+  const employee = data?.getEmployeeById;
+  if (!employee) return (
+    <Alert status="warning">
+      <AlertIcon />
+      No employee found with ID {id}.
+    </Alert>
+  );
+
   return (
     <Box>
       <Heading as="h2" mb={4}>Employee Details</Heading>
-      <Text><strong>First Name:</strong> {data.getEmployeeById.firstName}</Text>
-      <Text><strong>Last Name:</strong> {data.getEmployeeById.lastName}</Text>
-      <Text><strong>Age:</strong> {data.getEmployeeById.age}</Text>
-      <Text><strong>Date of Joining:</strong> {data.getEmployeeById.dateOfJoining}</Text>
-      <Text><strong>Title:</strong> {data.getEmployeeById.title}</Text>
-      <Text><strong>Department:</strong> {data.getEmployeeById.department}</Text>
-      <Text><strong>Employee Type:</strong> {data.getEmployeeById.employeeType}</Text>
-      <Text><strong>Current Status:</strong> {data.getEmployeeById.currentStatus ? 'Working' : 'Retired'}</Text>
+      <Text><strong>First Name:</strong> {employee.firstName}</Text>
+      <Text><strong>Last Name:</strong> {employee.lastName}</Text>
+      <Text><strong>Age:</strong> {employee.age}</Text>
+      <Text><strong>Date of Joining:</strong> {employee.dateOfJoining}</Text>
+      <Text><strong>Title:</strong> {employee.title}</Text>
+      <Text><strong>Department:</strong> {employee.department}</Text>
+      <Text><strong>Employee Type:</strong> {employee.employeeType}</Text>
+      <Text><strong>Current Status:</strong> {employee.currentStatus ? 'Working' : 'Retired'}</Text>
     </Box>
   );
 };

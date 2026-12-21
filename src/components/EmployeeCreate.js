@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useMutation, gql } from '@apollo/client';
 import { GET_ALL_EMPLOYEES } from './EmployeeTable';
+import { validateEmployee } from '../validateEmployee';
 import { Box, Input, Button, FormControl, FormLabel, FormErrorMessage } from '@chakra-ui/react';
 
 const CREATE_EMPLOYEE = gql`
@@ -31,16 +32,7 @@ const EmployeeCreate = () => {
   });
 
   const validate = () => {
-    let tempErrors = {};
-    if (!formData.firstName) tempErrors.firstName = "First Name is required";
-    if (!formData.lastName) tempErrors.lastName = "Last Name is required";
-    if (!formData.age) tempErrors.age = "Age is required";
-    else if (formData.age < 20 || formData.age > 70) tempErrors.age = "Age must be between 20 and 70";
-    if (!formData.dateOfJoining) tempErrors.dateOfJoining = "Date of Joining is required";
-    if (!formData.title) tempErrors.title = "Title is required";
-    if (!formData.department) tempErrors.department = "Department is required";
-    if (!formData.employeeType) tempErrors.employeeType = "Employee Type is required";
-
+    const tempErrors = validateEmployee(formData);
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
   };
